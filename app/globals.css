@@ -1,0 +1,140 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: oklch(0.96 0.01 220);
+  --foreground: oklch(0.145 0 0);
+  /* Replaced pure white cards with cool slate gray */
+  --card: oklch(0.96 0.01 220);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(0.96 0.01 220);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.508 0.182 190.92);
+  --primary-foreground: oklch(0.985 0 0);
+  /* Changed secondary from white to subtle cool gray */
+  --secondary: oklch(0.94 0.01 215);
+  --secondary-foreground: oklch(0.145 0 0);
+  --muted: oklch(0.92 0.01 220);
+  --muted-foreground: oklch(0.576 0 0);
+  --accent: oklch(0.568 0.205 155.64);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: lightblue(0.985 0 0);
+  /* Updated border color to match new cool gray palette */
+  --border: oklch(0.89 0.01 220);
+  --input: oklch(0.94 0.01 220);
+  --ring: oklch(0.508 0.182 190.92);
+  /* Added warm gold accent color for highlights and special elements */
+  --tertiary: oklch(0.628 0.165 76.8);
+  --tertiary-foreground: oklch(0.145 0 0);
+  --chart-1: oklch(0.508 0.182 190.92);
+  --chart-2: oklch(50.14% 0.10623 234.903);
+  --chart-3: oklch(0.598 0.118 184.704);
+  --chart-4: oklch(0.428 0.235 250.16);
+  --chart-5: oklch(0.638 0.176 194.44);
+  --chart-6: oklch(0.628 0.165 76.8);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.15 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.508 0.182 190.92);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.568 0.205 155.64);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(0.269 0 0);
+  --sidebar-ring: oklch(0.508 0.182 190.92);
+}
+
+.dark {
+  --background: oklch(0.12 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.145 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.145 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.598 0.182 190.92);
+  --primary-foreground: oklch(0.12 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.658 0.205 155.64);
+  --accent-foreground: oklch(0.12 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(0.269 0 0);
+  --input: oklch(0.2 0 0);
+  --ring: oklch(0.598 0.182 190.92);
+  /* Added warm gold accent for dark mode */
+  --tertiary: oklch(0.728 0.165 76.8);
+  --tertiary-foreground: oklch(0.12 0 0);
+  --chart-1: oklch(0.598 0.182 190.92);
+  --chart-2: oklch(0.658 0.205 155.64);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.527 0.265 303.9);
+  --chart-5: oklch(0.745 0.246 16.439);
+  --chart-6: oklch(0.728 0.165 76.8);
+  --sidebar: oklch(0.12 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.598 0.182 190.92);
+  --sidebar-primary-foreground: oklch(0.12 0 0);
+  --sidebar-accent: oklch(0.658 0.205 155.64);
+  --sidebar-accent-foreground: oklch(0.12 0 0);
+  --sidebar-border: oklch(0.2 0 0);
+  --sidebar-ring: oklch(0.598 0.182 190.92);    
+}
+
+@theme inline {
+  --font-sans: "Geist", "Geist Fallback";
+  --font-mono: "Geist Mono", "Geist Mono Fallback";
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  /* Added tertiary color to theme */
+  --color-tertiary: var(--tertiary);
+  --color-tertiary-foreground: var(--tertiary-foreground);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-chart-6: var(--chart-6);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
